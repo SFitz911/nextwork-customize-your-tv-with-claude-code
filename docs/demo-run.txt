@@ -1,0 +1,43 @@
+== 1. read-only probe
+model                        Demo Google TV 55 (simulated)
+android                      12
+sdk                          31
+firmware                     STVM.240905.001
+home_owner                   com.google.android.apps.tv.launcherx/.home.HomeActivity
+third_party_home_supported   True
+read-only probe: no package or setting was changed
+== 2. before screenshot
+shots/01-before.png [screenshot: home=com.google.android.apps.tv.launcherx, disabled=0]
+== 3. dated backup
+record: backups/recovery-2026-12-02.json
+== 4. cleanup candidates
+candidate (needs your approval): com.google.android.play.games
+candidate (needs your approval): com.google.android.tvrecommendations
+candidate (needs your approval): com.vendor.adplatform
+candidate (needs your approval): com.vendor.shoppingchannel
+# approved after review (kept play.games):
+com.google.android.tvrecommendations
+com.vendor.adplatform
+com.vendor.shoppingchannel
+== 5. guard: a list with an essential package is refused
+== 6. disable approved packages in batches
+Package com.google.android.tvrecommendations new state: disabled-user
+Package com.vendor.adplatform new state: disabled-user
+Package com.vendor.shoppingchannel new state: disabled-user
+batch 1 done; check Settings, HDMI input and voice on the TV before the next batch
+== 7. guarded launcher handover
+Success
+Success: set home activity
+home_owner                   com.cleanyourtv.launcher/.Home
+== 8. restore from the recovery record
+Package com.google.android.tvrecommendations new state: enabled
+Package com.vendor.adplatform new state: enabled
+Package com.vendor.shoppingchannel new state: enabled
+Success: set home activity
+restore verified: package state and HOME match the recovery record
+shots/02-restored.png [screenshot: home=com.google.android.apps.tv.launcherx, disabled=0]
+== 9. reapply cleanup + launcher
+shots/99-final.png [screenshot: home=com.cleanyourtv.launcher, disabled=3]
+== 10. lock ADB
+network debugging disabled; connection refused as expected
+probe after lock: refused (good)
